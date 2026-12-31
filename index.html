@@ -308,20 +308,15 @@ h2{font-size:clamp(1.7rem,3.8vw,2.6rem);font-weight:700;margin-bottom:.6rem}
 .chat-cab small{opacity:.88;font-size:.8rem}
 .chat-avatar{display:inline-flex;padding:.6rem;border-radius:14px;background:rgba(255,255,255,.2);color:#fff}
 .chat-avatar.grande{padding:.9rem;border-radius:18px;background:var(--grad);margin-bottom:1rem}
-.chat-msgs{flex:1 1 auto;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;touch-action:pan-y;overscroll-behavior:contain;scrollbar-width:thin;padding:1.1rem;display:flex;flex-direction:column;gap:.7rem}.chat-cab,.chat-rapidas,.chat-form,.chat-whats{flex:none}
+.chat-msgs{flex:1 1 auto;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;touch-action:pan-y;overscroll-behavior:contain;scrollbar-width:thin;padding:1.1rem;display:flex;flex-direction:column;gap:.7rem}.chat-cab,.chat-rapidas,.chat-whats{flex:none}
 .msg{max-width:86%;padding:.8rem 1rem;border-radius:18px;line-height:1.5;font-size:.96rem;white-space:pre-line}
 .msg.bot{background:rgba(255,255,255,.07);border:1px solid var(--linha);border-bottom-left-radius:6px;align-self:flex-start}
 .msg.eu{background:var(--grad);color:#fff;border-bottom-right-radius:6px;align-self:flex-end}
 .msg.digitando{color:var(--cinza2)}
-.chat-rapidas{display:flex;gap:.5rem;flex-wrap:wrap;padding:0 1.1rem .8rem}
+.chat-rapidas{display:flex;gap:.5rem;flex-wrap:wrap;padding:.2rem 1.1rem .9rem;max-height:36vh;overflow-y:auto;-webkit-overflow-scrolling:touch;touch-action:pan-y}
 .chat-rapidas button{padding:.55rem .9rem;border-radius:999px;border:1px solid rgba(6,182,212,.45);
   color:#E4D8C3;font-weight:700;font-size:.85rem;min-height:42px;background:rgba(6,182,212,.07)}
 .chat-rapidas button:hover{background:rgba(6,182,212,.16)}
-.chat-form{display:flex;gap:.6rem;padding:.8rem 1.1rem;border-top:1px solid var(--linha)}
-.chat-form input{flex:1;background:rgba(8,11,20,.65);border:1px solid var(--linha);border-radius:999px;
-  color:#fff;padding:.85rem 1.1rem;font-family:inherit;font-size:1rem;min-width:0}
-.chat-form button{display:inline-flex;align-items:center;justify-content:center;width:50px;height:50px;
-  border-radius:50%;background:var(--grad);color:#fff;flex:none}
 .chat-whats{display:flex;align-items:center;justify-content:center;gap:.55rem;padding:.9rem;
   background:rgba(37,211,102,.13);color:#4ade80;font-weight:800;border-top:1px solid var(--linha)}
 @media(max-width:640px){
@@ -685,10 +680,6 @@ h2{font-size:clamp(1.7rem,3.8vw,2.6rem);font-weight:700;margin-bottom:.6rem}
   </header>
   <div class="chat-msgs" id="chatMsgs" aria-live="polite"></div>
   <div class="chat-rapidas" id="chatRapidas"></div>
-  <form class="chat-form" id="chatForm">
-    <input id="chatInput" placeholder="Pergunte sobre serviços e valores…" autocomplete="off" aria-label="Sua pergunta">
-    <button type="submit" aria-label="Enviar pergunta"><svg><use href="#i-send"/></svg></button>
-  </form>
   <a class="chat-whats" data-wa="Olá! Estava falando com o assistente do site do RAIOCHAT e quero continuar por aqui." target="_blank" rel="noopener">
     <svg><use href="#i-whats"/></svg> Continuar no WhatsApp</a>
 </section>
@@ -954,7 +945,7 @@ if (typeof module !== "undefined") module.exports = { CONFIG, waLink };
 
   var INTENCOES = [
     ["robo", tem(["voce e robo", "vc e robo", "e um robo", "voce e ia", "inteligencia artificial de verdade", "e humano", "voce e humano", "pessoa de verdade", "chatgpt"])],
-    ["humano", tem(["falar com humano", "atendente", "pessoa real", "falar com alguem", "falar com o eduardo", "falar com voces", "numero do whatsapp", "telefone"])],
+    ["humano", tem(["falar com humano", "atendente", "pessoa real", "falar com alguem", "falar com o eduardo", "falar com voces", "numero do whatsapp", "telefone", "falar no whatsapp"])],
     ["preco", tem(["quanto custa", "preco", "valor", "valores", "custa", "investimento", "mensalidade", "implantacao", "desconto", "promocao", "condicao"])],
     ["google", tem(["google meu negocio", "perfil da empresa", "google maps", "aparecer no google", "primeiro lugar no google", "garantem posicao", "posicao no google", "maps", "avaliacao", "avaliacoes"])],
     ["ia", tem(["como funciona a inteligencia", "como funciona a ia", "assistente virtual", "atendimento automatico", "automatizado", "robo responde", "responde no whatsapp", "responde sozinho"])],
@@ -972,7 +963,7 @@ if (typeof module !== "undefined") module.exports = { CONFIG, waLink };
     ["celular", tem(["celular", "mobile", "responsivo", "tablet"])],
     ["testar", tem(["testar", "teste antes", "antes de contratar", "demonstracao gratuita"])],
     ["siteAjuda", tem(["pra que serve", "para que serve", "vale a pena", "ajuda meu negocio", "preciso de site", "ja tenho instagram", "so instagram"])],
-    ["servicos", tem(["servicos", "o que voces fazem", "o que faz", "oferecem", "trabalham com"])],
+    ["servicos", tem(["servicos", "o que voces fazem", "o que faz", "oferecem", "trabalham com", "o que esta incluido", "o que inclui", "incluido"])],
     ["segmento", tem(["meu segmento", "minha loja", "meu negocio e", "tenho uma loja", "tenho um pet", "sou barbeiro", "clinica", "restaurante", "lanchonete"])],
     ["agradecimento", tem(["obrigado", "obrigada", "valeu", "brigado"])],
     ["negacao", tem(["nao quero", "nao tenho interesse", "agora nao", "depois eu vejo", "so estava olhando"])],
@@ -989,10 +980,12 @@ if (typeof module !== "undefined") module.exports = { CONFIG, waLink };
   }
 
   var api = { responder: responder, RESPOSTAS: RESPOSTAS,
-    inicial: "Olá! Sou o assistente virtual do RAIOCHAT. Posso ajudar você a conhecer nossos serviços, entender nossos valores e descobrir qual solução digital faz mais sentido para o seu negócio. Como posso ajudar?",
-    rapidas: ["Quanto custa um site?", "Como funciona a inteligência artificial?",
-      "Vocês gerenciam o Google Meu Negócio?", "Quero conhecer os trabalhos.",
-      "Qual plano é ideal para minha empresa?", "Quero solicitar um orçamento."] };
+    inicial: "Olá! Sou o assistente virtual do RAIOCHAT. Posso ajudar você a conhecer nossos serviços, entender nossos valores e descobrir qual solução digital faz mais sentido para o seu negócio. Toque numa pergunta abaixo ou fale com a gente no WhatsApp.",
+    rapidas: ["Quanto custa?", "O que está incluído?", "Como funciona a contratação?",
+      "Vocês gerenciam o Google Meu Negócio?", "Qual o prazo para ficar pronto?",
+      "Posso testar antes de contratar?", "Quero conhecer os trabalhos.",
+      "Qual plano é ideal para minha empresa?", "Quais as formas de pagamento?",
+      "Quero falar no WhatsApp"] };
 
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   if (typeof window !== "undefined") window.AssistenteRA = api;
@@ -1189,7 +1182,6 @@ if (typeof module !== "undefined") module.exports = { CONFIG, waLink };
       $$("#chatRapidas button").forEach(function (b) {
         b.addEventListener("click", function () { perguntar(b.textContent); }); });
     }
-    setTimeout(function () { $("#chatInput").focus(); }, 320);
   }
   function fecharChat() { chat.classList.remove("aberto"); chat.setAttribute("aria-hidden", "true"); }
   $("#fabChat").addEventListener("click", function () {
@@ -1197,11 +1189,6 @@ if (typeof module !== "undefined") module.exports = { CONFIG, waLink };
   $("#btnFecharChat").addEventListener("click", fecharChat);
   $("#btnIaTopo").addEventListener("click", abrirChat);
   $$("[data-abrir-chat]").forEach(function (b) { b.addEventListener("click", abrirChat); });
-  $("#chatForm").addEventListener("submit", function (e) {
-    e.preventDefault();
-    var input = $("#chatInput"), texto = input.value.trim();
-    if (!texto) return; input.value = ""; perguntar(texto);
-  });
   document.addEventListener("keydown", function (e) {
     if (e.key !== "Escape") return;
     fecharChat(); fecharMenu(); fecharModal();
